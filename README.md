@@ -62,6 +62,11 @@ Guition ESP32-S3-4848S040 (480x480, 8 MB PSRAM), firmware 0.80.0, plugin API 0.3
 amounts (600 to 1200) and the other scenes were checked on the bench only; on the panel a larger amount may need more
 time per picture than the 40 ms of the timer. Other boards are untested.
 
+## Maintenance
+
+Best effort, as is. This is a hobby plugin made for two panels at home. Issues are welcome, but I do not promise fixes or
+updates for new Tessera releases. A fork is just as welcome.
+
 ## Auf Deutsch (kurz)
 
 Ein eigener Bildschirmschoner-Schritt mit sechs Szenen: Partikelkugel, Lorenz-Attraktor, Harmonograph, Formen,
@@ -73,3 +78,6 @@ Bildschirmschoner, Partikelkugel, Optionen), nicht per Home-Assistant-Entität.
 
 **Achtung:** Das Plugin startet einen eigenen LVGL-Timer mit 40 ms (25 Bilder pro Sekunde). Das deckt die Plugin-API
 nicht ab. Ein Tessera-Update kann das brechen. Getestet auf dem Guition ESP32-S3-4848S040.
+
+**Pflege:** Ohne Gewähr, nach bestem Wissen. Ein Hobby-Plugin für zwei Panels zuhause. Issues sind willkommen, aber
+Fixes oder Updates für neue Tessera-Versionen sind nicht zugesagt. Forks sind willkommen.
