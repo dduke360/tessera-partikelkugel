@@ -1,0 +1,50 @@
+# Partikelkugel: a step of its own in the screensaver's order (plugin API 0.29, docs/FIRMWARE_API.md "A screensaver").
+# Six scenes: the sphere of light points (cloud, sphere, dissolve), the Lorenz attractor, a harmonograph, shapes that
+# flow into each other, a flow field, the time as particles; or all in turn. The picture is drawn
+# by the plugin into one RGB565 image in PSRAM and shown as one LVGL image; the frames come from
+# (an own LVGL timer of 40 ms, 25 pictures a second: NOT covered by the plugin API, see README).
+id: partikelkugel
+version: 0.3.0
+api: "0.29"
+icon: weather-night
+maintainer: dduke360
+license: MIT
+stage: example
+topics: [time]
+requires:
+  esphome: 2026.6.2
+  psram: true
+boards: any
+flash_kb: 8
+
+savers:
+  # A step of its own needs an entity or a fetch (plugin_manifest.py). The step's entity is also where the colour can
+  # come from (Color = entity): a light (hs_color / rgb_color), an input_number or sensor (the state as a hue 0 to
+  # 360), an input_text or sensor (the state as #rrggbb). sun.sun does it without a colour (the options decide).
+  - id: kugel
+    name: saver_name
+    icon: weather-night
+    step: own
+    domains: [sun, light, input_number, input_text, sensor]
+    attributes: [rgb_color, hs_color]
+    memory: 700
+    moves: true
+    example: saver_example
+    options:
+      - { id: scene, kind: choice, label: scene, hint: scene_hint, default: kugel,
+          choices: [{ value: kugel, label: scene_kugel }, { value: lorenz, label: scene_lorenz }, { value: harmono, label: scene_harmono },
+                    { value: formen, label: scene_formen }, { value: flow, label: scene_flow }, { value: uhr, label: scene_uhr }, { value: wechsel, label: scene_wechsel }] }
+      - { id: count, kind: choice, label: count, hint: count_hint, default: "400",
+          choices: [{ value: "400", label: count_400 }, { value: "600", label: count_600 }, { value: "800", label: count_800 },
+                    { value: "1000", label: count_1000 }, { value: "1200", label: count_1200 }] }
+      - { id: color, kind: choice, label: color, hint: color_hint, default: own,
+          choices: [{ value: own, label: color_own }, { value: fixed, label: color_fixed }, { value: entity, label: color_entity }] }
+      - { id: hue, kind: number, min: 0, max: 360, step: 5, unit: deg, default: 195, label: hue, hint: hue_hint }
+      - { id: saturation, kind: number, min: 0, max: 100, step: 5, unit: "%", default: 100, label: saturation, hint: saturation_hint }
+      - { id: brightness, kind: number, min: 20, max: 100, step: 5, unit: "%", default: 100, label: brightness, hint: brightness_hint }
+      - { id: spread, kind: number, min: 0, max: 200, step: 10, unit: "%", default: 100, label: spread, hint: spread_hint }
+      - { id: cloud, kind: number, min: 0, max: 30, step: 0.5, unit: s, default: 5, label: cloud, hint: cloud_hint }
+      - { id: hold, kind: number, min: 1, max: 60, step: 0.5, unit: s, default: 7, label: hold, hint: hold_hint }
+      - { id: spin, kind: number, min: 0, max: 2, step: 0.05, unit: rad/s, default: 0.45, label: spin, hint: spin_hint }
+      - { id: pulse, kind: number, min: 0, max: 20, step: 1, unit: "%", default: 10, label: pulse, hint: pulse_hint }
+      - { id: night, kind: toggle, label: night, hint: night_hint, default: true }

@@ -1,0 +1,10 @@
+# What tools/preview.py shows (docs/PREVIEW.md, "Screensavers"): each scene, and the colours moved to orange.
+savers:
+  - { saver: kugel, name: Particle sphere, entity: sun.sun, data: {} }
+  - { saver: kugel, name: Lorenz attractor, entity: sun.sun, options: { scene: lorenz }, data: {} }
+  - { saver: kugel, name: Harmonograph, entity: sun.sun, options: { scene: harmono }, data: {} }
+  - { saver: kugel, name: Shapes, entity: sun.sun, options: { scene: formen }, data: {} }
+  - { saver: kugel, name: Flow field, entity: sun.sun, options: { scene: flow }, data: {} }
+  - { saver: kugel, name: Lorenz orange, entity: sun.sun, options: { scene: lorenz, color: fixed, hue: 30 }, data: {} }
+  - { saver: kugel, name: 1200 shapes, entity: sun.sun, options: { scene: formen, count: "1200" }, data: {} }
+  - { saver: kugel, name: Clock, entity: sun.sun, options: { scene: uhr }, data: {} }
